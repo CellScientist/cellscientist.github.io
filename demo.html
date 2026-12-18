@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0c0a1c" />
+    <title>CellScientist · Linux walkthrough</title>
+    <link rel="icon" href="assets/cell.svg" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="demo.css" />
+    <link rel="preload" as="image" href="assets/walkthrough-v2.png" />
+    <script defer src="sprites.js"></script>
+    <script defer src="common.js"></script>
+    <script defer src="assets/walkthrough-v2.js"></script>
+    <script defer src="walkthrough.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="project.html"
+          ><img src="assets/cell.svg" alt="" />CellScientist</a
+        >
+        <nav>
+          <a href="#overview" data-t="Walkthrough|软件演示"></a
+          ><a href="#map" data-t="Research replay|科研回放"></a
+          ><a href="#results" data-t="Results|研究结果"></a
+          ><a href="#paper" data-t="Manuscript|论文初稿"></a>
+        </nav>
+        <div class="tools">
+          <a class="homeLink" href="project.html"
+            ><i data-i="back"></i
+            ><span data-t="Back to home|返回主页"></span></a
+          ><button id="lang">
+            <i data-i="globe"></i><b>EN</b><i data-i="down"></i>
+          </button>
+          <div id="langs" hidden>
+            <button lang="en">English</button
+            ><button lang="zh">简体中文</button>
+          </div>
+          <button id="menu" aria-label="Menu" aria-expanded="false">
+            <i data-i="menu"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="overview">
+        <div class="wrap">
+          <div class="intro">
+            <div class="introTitle">
+              <h1 data-t="Software walkthrough|软件操作演示"></h1>
+              <span class="platform"><i data-i="console"></i>Linux CLI</span>
+            </div>
+            <p
+              data-t="Connect a model, preview a mouse brain study for free, and open a draft from an earlier run.|配置模型，免费预览小鼠脑研究流程，再打开此前一次真实运行生成的论文初稿。"
+            ></p>
+          </div>
+          <div class="cinema">
+            <div class="movie" id="movie">
+              <div class="filmFrame">
+                <video
+                  id="film"
+                  playsinline
+                  preload="none"
+                  poster="assets/walkthrough-v2.png"
+                  aria-label="CellScientist CLI"
+                ></video>
+                <button id="screenPlay" type="button">
+                  <span><i data-i="play"></i></span>
+                </button>
+              </div>
+              <div class="captionBand"><span id="captions"></span></div>
+              <div class="movieControls">
+                <button id="playClip"><i data-i="play"></i></button>
+                <button id="muteClip" aria-pressed="false">
+                  <i data-i="sound"></i>
+                </button>
+                <time id="elapsed">0:00</time
+                ><input
+                  type="range"
+                  min="0"
+                  max="85.5"
+                  step="0.1"
+                  id="scrub"
+                  value="0"
+                /><time id="end">1:25</time>
+                <button id="cc" aria-pressed="true">CC</button>
+                <button id="rate">1×</button>
+                <button id="expand"><i data-i="screen"></i></button>
+              </div>
+              <div hidden id="videoError">
+                <a
+                  class="link"
+                  href="assets/walkthrough-v2.mp4"
+                  data-t="Open MP4 directly ↗|直接打开视频 ↗"
+                ></a>
+              </div>
+            </div>
+            <aside class="chapters">
+              <div class="row">
+                <h2>
+                  <i data-i="list"></i><span data-t="Chapters|视频章节"></span>
+                </h2>
+                <small id="duration">01:25</small>
+              </div>
+              <div id="chapters"></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section id="map" class="band">
+        <div class="wrap">
+          <div class="row heading">
+            <h2>
+              <i data-i="map"></i
+              ><span data-t="Research replay|科研回放"></span>
+            </h2>
+            <button id="start">
+              <i data-i="play"></i><span data-t="Play run|播放回放"></span>
+            </button>
+          </div>
+          <div class="meta">
+            <span data-t="Mouse brain study|小鼠脑研究"></span
+            ><span class="dot"></span>GSE60361<span class="dot"></span
+            ><i data-i="clock"></i
+            ><span data-t="Original run 28m 10s|原始任务 28 分 10 秒"></span>
+          </div>
+          <div id="track"></div>
+          <article id="stage" aria-label="Research replay">
+            <div>
+              <div class="eyebrow" id="step"></div>
+              <h3 aria-live="polite" id="title"></h3>
+              <p id="summary"></p>
+            </div>
+            <div class="activity">
+              <div class="row">
+                <div class="activityLabel">
+                  <span class="light"></span><b id="activityTitle"></b>
+                </div>
+                <span id="activityState"></span>
+              </div>
+              <div id="visual"></div>
+            </div>
+            <div class="player">
+              <button id="toggle"></button>
+              <div class="progress"><b></b></div>
+              <button id="sound" aria-pressed="false"></button>
+              <button id="prev"><i data-i="left"></i></button
+              ><button id="next"><i data-i="right"></i></button>
+            </div>
+          </article>
+          <details>
+            <summary
+              data-t="How to run this study in Cell Scientist for Linux|如何在 Linux 版 Cell Scientist 中运行这个案例"
+            ></summary>
+            <ol>
+              <li
+                data-t="Launch ./cell-scientist in the installation directory. Use /setup to select a workspace and /model to configure a text model.|在安装目录运行 ./cell-scientist。用 /setup 选择工作区，用 /model 配置文本模型。"
+              ></li>
+              <li
+                data-t="Use /map preview for a free walkthrough. Enter /example to review the mouse brain study. A real run sends research content to the model provider and can incur charges. Enter RUN to confirm, or press Enter to cancel.|用 /map preview 免费预览流程。输入 /example 查看小鼠脑研究。实际运行会向模型服务商发送研究内容，可能产生费用。输入 RUN 确认，直接回车取消。"
+              ></li>
+              <li
+                data-t="Follow the map with /map latest. Use /logs latest for details and /results latest to locate the outputs. A fresh run may choose a different approach or stop early.|用 /map latest 查看科研地图，/logs latest 查看日志，/results latest 定位输出文件。新任务可能选择不同的研究方向，也可能提前停止。"
+              ></li>
+            </ol>
+          </details>
+        </div>
+      </section>
+      <section id="results" class="band">
+        <div class="wrap">
+          <div
+            class="eyebrow"
+            data-t="Results · GSE60361|研究结果 · GSE60361"
+          ></div>
+          <h2
+            data-t="Does measurement depth explain the gap?|测量深度能解释两个脑区的差距吗？"
+          ></h2>
+          <div class="split">
+            <div>
+              <p
+                data-t="The study compared how often Gad1 was detected in cells from two mouse brain regions. The AI predicted that accounting for measurement depth would shrink the gap. Try the adjustment to see what happened.|研究比较了小鼠两个脑区中检出 Gad1 的细胞比例。AI 预测，考虑测量深度后，两组差距会缩小。切换调整方式，看看实际发生了什么。"
+              ></p>
+              <p
+                data-t="These estimates describe the 3,005 captured cells only. Chip effects and cell composition could also contribute. The data cannot establish a cause or an animal-level effect.|估计仅描述这 3,005 个捕获细胞。芯片批次和细胞组成也可能影响结果，数据无法说明因果关系或动物个体层面的效应。"
+              ></p>
+              <a
+                class="link"
+                href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE60361"
+                target="_blank"
+                rel="noopener"
+                >Zeisel et al. · GSE60361 ↗</a
+              >
+            </div>
+            <div class="chart">
+              <div id="switch">
+                <button data-t="Observed|原始差值"></button
+                ><button data-t="Depth-adjusted|深度调整后"></button>
+              </div>
+              <small
+                data-t="Gad1 detection · cortex minus CA1|Gad1 检出率 · 体感皮层减海马 CA1"
+              ></small>
+              <strong id="number" aria-live="polite"></strong>
+              <div id="bar"><b></b></div>
+              <div class="row">
+                <small>0</small
+                ><small data-t="8 percentage points|8 个百分点"></small>
+              </div>
+              <p id="interpret"></p>
+            </div>
+          </div>
+          <div id="figures"></div>
+          <p class="note">
+            <span
+              data-t="The original matched-strata plot shows axes but no visible data points. The stratified estimate comes from the run report.|原始分层差值图只有坐标轴和零线，没有可见的数据点。分层估计值取自运行报告。"
+            ></span>
+            <button
+              class="link"
+              onclick="view(1)"
+              data-t="Inspect original ↗|查看原图 ↗"
+            ></button>
+          </p>
+        </div>
+      </section>
+      <section id="paper" class="band">
+        <div class="wrap split">
+          <div>
+            <div
+              class="eyebrow"
+              data-t="Manuscript · 6 pages|论文初稿 · 6 页"
+            ></div>
+            <h2
+              data-t="Read the AI-generated draft|阅读 AI 生成的论文初稿"
+            ></h2>
+            <p
+              data-t="The analysis passed the software’s internal checks. Its automated manuscript reviewer recommended rejection, citing issues including possible chip confounding. The conference header comes from the template and does not indicate submission or acceptance.|分析通过软件内部检查。自动审稿建议拒稿，指出了芯片批次可能混杂等问题。会议页眉来自排版模板，不代表已投稿或录用。"
+            ></p>
+            <div class="actions">
+              <button class="primary read">
+                <i data-i="file"></i
+                ><span data-t="Read draft|阅读初稿"></span></button
+              ><a
+                class="secondary"
+                href="study/manuscript.pdf"
+                download="Cell-Scientist-Gad1-draft.pdf"
+                ><i data-i="download"></i>PDF</a
+              >
+            </div>
+          </div>
+          <button class="pages read" aria-label="PDF">
+            <img loading="lazy" src="study/p-3.png" alt="" /><img
+              loading="lazy"
+              src="study/p-1.png"
+              alt=""
+            />
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap row">
+      <a class="homeLink" href="project.html"
+        ><i data-i="back"></i><span data-t="Back to home|返回主页"></span
+      ></a>
+      <a href="#overview" data-t="Back to top ↑|返回顶部 ↑"></a>
+    </footer>
+    <dialog id="viewer" aria-label="Document">
+      <div class="row">
+        <b id="docTitle"></b><button id="close" aria-label="Close">×</button>
+      </div>
+      <div class="sheet"><img id="page" alt="" /></div>
+      <div class="docbar">
+        <button id="zoom">⊕</button
+        ><button id="before"><i data-i="left"></i></button
+        ><span id="count"></span
+        ><button id="after"><i data-i="right"></i></button
+        ><a id="save" download aria-label="Download"
+          ><i data-i="download"></i
+        ></a>
+      </div>
+    </dialog>
+  </body>
+</html>

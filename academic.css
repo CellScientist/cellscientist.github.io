@@ -1,0 +1,62 @@
+@font-face{font-family:Space;src:url(assets/space-grotesk.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Space;src:url(assets/text.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}
+:root{color:#201a36;background:#fcfbff;font-family:Space,Arial,sans-serif}
+body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100svh;text-align:center;
+  background:radial-gradient(ellipse at 50% 44%,#fff 30%,#fff0 78%),linear-gradient(160deg,#f4f0ff,#fff 53%,#f5f2ff);
+  position:relative;isolation:isolate}
+body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:url(assets/constellation.svg) center / 100% 100% no-repeat}
+main{width:min(100%,1160px);padding:clamp(54px,8svh,126px) 24px 6svh}
+h1,p{margin:0}
+.brand{display:flex;justify-content:center;align-items:center;gap:.23em;font-size:clamp(54px,6.25vw,88px);line-height:1.04;letter-spacing:-.067em}
+.brand img{width:.98em;height:auto;image-rendering:pixelated}
+.cell{color:#8355dd;background:linear-gradient(135deg,#693ed3 12%,#9957e6 56%,#d567be);background-clip:text;-webkit-text-fill-color:transparent}
+.title{display:block;margin:clamp(22px,3.3svh,38px) auto 0;font:normal clamp(28px,3.08vw,48px)/1.17 Georgia,"Times New Roman",serif;letter-spacing:-.032em;text-wrap:balance}
+.authors{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:center;gap:8px 1.35em;margin:clamp(32px,5.2svh,56px) auto 0;
+  font-size:clamp(18px,1.6vw,23px);font-weight:700;letter-spacing:-.032em}
+.authors span{white-space:nowrap}
+sup{color:#8155d9;font:700 .62em/0 Space,Arial,sans-serif;vertical-align:super;margin-left:.16em}
+svg{height:1.22em;width:1.22em;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.85}
+.mail{display:inline-flex;color:#7544cd;padding:.3em;margin:-.3em -.3em -.3em -.12em;vertical-align:super}
+.mail svg{height:.68em;width:.68em}
+.mail:hover{color:#b63d98}
+.affiliations{font:400 clamp(15px,1.22vw,18px)/1.6 Arial,sans-serif;color:#5d586e;margin-top:16px}
+.affiliations div{display:flex;justify-content:center;gap:0 1.4em;flex-wrap:wrap}
+.affiliations sup{margin:0 .26em 0 0;font-size:.69em}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin:clamp(32px,5.3svh,58px) auto 0}
+nav a{display:inline-flex;gap:.58em;justify-content:center;align-items:center;min-height:52px;padding:0 27px;
+  border-radius:99px;text-decoration:none;font-size:17px;letter-spacing:-.02em;font-weight:700;background:#272338;color:white;
+  box-shadow:0 4px 8px #2c175010,0 1px 2px #2c175014;transition:transform .18s,box-shadow .18s}
+nav a.project{background:#7447cf;box-shadow:0 4px 12px #7141d326}
+nav a:hover{transform:translateY(-2px);box-shadow:0 7px 14px #2c175024}
+nav a:active{transform:none}
+a:focus-visible{outline:3px solid #9466eb;outline-offset:5px}
+.date{margin-top:clamp(48px,8svh,98px);color:#716780;display:flex;align-items:center;justify-content:center;gap:.7em;font-size:14px;letter-spacing:.04em}
+.date::before,.date::after{content:"";width:50px;height:1px;background:#dcd4ef;margin:0 5px}
+.date span{color:#9767d5}
+@media(max-width:900px){
+  body::before{opacity:.6}
+  .affiliations div{gap:0 1em}
+  .authors{gap:9px 1em}
+}
+@media(max-width:740px){
+  main{padding:54px 17px 42px}
+  body::before{background-size:107% 63%;background-position:top,bottom;background-image:url(assets/constellation.svg),url(assets/constellation.svg);opacity:.8;mask-image:linear-gradient(black,transparent 24% 77%,black)}
+  .brand{font-size:clamp(34px,11vw,58px)}
+  .title{font-size:clamp(22px,5.9vw,30px);max-width:21em;line-height:1.2}
+  .authors{max-width:20em;margin-top:30px;font-size:clamp(16px,4.7vw,19px);display:grid;grid-template-columns:auto auto;gap:7px 20px}
+  .affiliations{font-size:clamp(13px,3.35vw,15px);margin:16px auto 0;line-height:1.42}
+  .affiliations div{display:contents}
+  .affiliations span{display:block;margin-top:5px;text-wrap:balance}
+  nav{gap:9px;margin-top:32px}
+  nav a{min-height:46px;font-size:clamp(14px,3.6vw,16px);padding:0 clamp(12px,3.4vw,22px);gap:.4em}
+  .date{margin-top:44px;font-size:13px}
+}
+@media(max-width:370px){
+  nav{display:grid;grid-template-columns:repeat(2,1fr);max-width:252px}
+  nav a.project{grid-column:1/-1}
+  .date::before,.date::after{width:26px}
+}
+@media(prefers-reduced-motion:reduce){nav a{transition:none}nav a:hover{transform:none}}
+@media(forced-colors:active){nav a{border:1px solid}.cell{-webkit-text-fill-color:currentColor}}

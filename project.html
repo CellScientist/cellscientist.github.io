@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CellScientist: Grounding Autonomous Scientific Discovery in Biological Knowledge and Data</title>
+    <meta
+      name="description"
+      content="Explore CellScientist’s research method, comparative evaluation across 300 generated manuscripts, three case studies and the full preprint."
+    />
+    <link rel="icon" href="assets/cell.svg" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="research.css" />
+    <link rel="preload" as="image" href="assets/lab-8bit.png" />
+    <script defer src="sprites.js"></script>
+    <script defer src="common.js"></script>
+    <script defer src="examples.js"></script>
+    <script defer src="research.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="index.html" title="CellScientist"
+          ><img src="assets/cell.svg" alt="" />CellScientist</a
+        >
+        <nav>
+          <a href="#overview" data-t="Overview|概览"></a
+          ><a href="#method" data-t="Method|研究方法"></a
+          ><a href="#benchmark" data-t="Results|实验结果"></a
+          ><a href="#cases" data-t="Case studies|案例研究"></a
+          ><a href="#library" data-t="Gallery|实验库"></a
+          ><a href="#citation" data-t="Paper|论文"></a>
+        </nav>
+        <div class="tools">
+          <a href="demo.html" class="demo"><i data-i="play"></i>Demo</a
+          ><span></span
+          ><button id="lang">
+            <i data-i="globe"></i><b>EN</b><i data-i="down"></i>
+          </button>
+          <div id="langs" hidden>
+            <button lang="en">English</button
+            ><button lang="zh">简体中文</button>
+          </div>
+          <button id="menu" aria-label="Menu" aria-expanded="false">
+            <i data-i="menu"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="overview">
+        <div class="scene"><div id="stars"></div></div>
+        <div class="wrap hero">
+          <div class="label">
+            <em></em
+            ><span data-t="Interactive research paper|交互式研究论文"></span>
+          </div>
+          <h1>CellScientist</h1>
+          <h2 data-t="Grounding Autonomous Scientific Discovery&#10;in Biological Knowledge and Data|以生物学知识与数据为基础的自主科学发现"></h2>
+          <p
+            data-t="How can an AI scientist ask biologically meaningful questions and keep its claims tied to the data?|AI 科研助手如何提出有生物学意义的问题，并让每个结论都有数据可查？"
+          ></p>
+          <div class="authors">
+            Yuyang Sun · Tianjie Ju · Xiaotian Wang · Hao Fei
+          </div>
+          <div class="actions">
+            <a class="primary" href="#method"
+              ><i data-i="right"></i
+              ><span data-t="Explore study|探索研究"></span></a
+            ><button class="secondary" data-page="1">
+              <i data-i="file"></i><span data-t="Read paper|阅读论文"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="method" class="band">
+        <div class="wrap">
+          <div class="row heading">
+            <h2>
+              <i data-i="map"></i
+              ><span
+                data-t="How CellScientist works|CellScientist 如何开展研究"
+              ></span>
+            </h2>
+            <button data-page="5" data-t="Figure 2 ↗|原文图 2 ↗"></button>
+          </div>
+          <div id="track"></div>
+          <article id="pipeline">
+            <div>
+              <div class="eyebrow" id="phase"></div>
+              <h3 id="phaseTitle"></h3>
+              <p id="phaseText"></p>
+            </div>
+            <div class="inset">
+              <div
+                class="eyebrow"
+                data-t="In practice · Lung recovery|实例 · 肺部恢复"
+              ></div>
+              <p id="example"></p>
+              <div class="actions">
+                <button class="link" id="continue"></button
+                ><button
+                  class="link"
+                  data-page="19"
+                  data-t="Evidence ↗|查看依据 ↗"
+                ></button>
+              </div>
+            </div>
+          </article>
+          <div class="split unit">
+            <div>
+              <div
+                class="eyebrow"
+                data-t="Component ablation · Figure 5|模块消融 · 图 5"
+              ></div>
+              <h2
+                data-t="What happens if we remove one safeguard?|去掉一个模块，结果如何？"
+              ></h2>
+              <p
+                data-t="Scientific semantic alignment checks whether a proposed analysis answers the question. Biological priors bring in established methods, domain knowledge and literature. Select a configuration to compare the reported scores.|科学语义对齐检查分析方案能否回答研究问题。生物学先验引入领域知识、已有方法和文献。选择一种配置，比较论文报告的得分。"
+              ></p>
+              <button
+                class="link"
+                data-page="9"
+                data-t="See the ablation study · p. 9 ↗|查看消融实验 · 第 9 页 ↗"
+              ></button>
+            </div>
+            <div class="panel">
+              <div class="tabs" id="ablation"></div>
+              <div id="abResult" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="benchmark" class="band">
+        <div class="wrap">
+          <div
+            class="eyebrow"
+            data-t="Benchmark · 20 topics × 5 systems × 3 papers|基准评测 · 20 个主题 × 5 种系统配置 × 3 篇论文"
+          ></div>
+          <h2
+            data-t="How do 300 manuscripts compare?|300 篇论文的表现有何差异？"
+          ></h2>
+          <p
+            class="intro"
+            data-t="Failed runs were retried until each configuration produced three scorable papers per topic, without filtering by score. Claude Opus 5 rated all 60 papers per configuration blind to system identity. The composite averages seven equally weighted scores.|每个配置在每个主题下各生成 3 篇可评分论文，失败后重试，不按得分筛选。Claude Opus 5 对每个配置的 60 篇论文进行匿名评分，综合分为七个维度的等权平均值。"
+          ></p>
+          <div class="panel">
+            <div id="metrics" class="tabs"></div>
+            <div class="split graph">
+              <div id="scores"></div>
+              <div id="insight" aria-live="polite"></div>
+            </div>
+            <div class="row source">
+              <button
+                class="link"
+                data-page="6"
+                data-t="Table 1 · p. 6 ↗|原文表 1 · 第 6 页 ↗"
+              ></button
+              ><button id="export" class="link">
+                <i data-i="download"></i> CSV
+              </button>
+            </div>
+          </div>
+          <div class="unit split" id="paired">
+            <div>
+              <div
+                class="eyebrow"
+                data-t="Uncertainty · Table 5|不确定性 · 表 5"
+              ></div>
+              <h2
+                data-t="Is the lead consistent across topics?|领先优势在各个主题上都成立吗？"
+              ></h2>
+              <p
+                data-t="Pick a comparison. The interval shows how the mean difference varies when the 20 topics are resampled. Scores come from a single automated judge, so this cannot tell us how human reviewers would agree.|选择一组比较。区间表示对 20 个主题进行重采样时平均分差的不确定性。评分来自同一个自动评审，无法据此推断人类评审的一致性。"
+              ></p>
+              <button
+                class="link"
+                data-page="17"
+                data-t="Inspect Table 5 · p. 17 ↗|查看表 5 · 第 17 页 ↗"
+              ></button>
+            </div>
+            <div class="panel">
+              <select aria-label="Paired comparison" id="pair"></select>
+              <div id="interval" aria-live="polite"></div>
+            </div>
+          </div>
+          <details id="fail">
+            <summary
+              data-t="Where did failed runs stop? Compare the failure stages|未完成的任务卡在哪一步？查看失败分布"
+            ></summary>
+            <p
+              data-t="Figure 6 counts only failed Gemini runs by their first blocking stage. These percentages do not measure the failure rate of all attempts. Rounding may affect totals.|图 6 仅统计 Gemini 失败任务中首次受阻的阶段。这些比例不能用于推断所有任务的失败率，合计可能存在舍入误差。"
+            ></p>
+            <div class="tabs" id="failTabs"></div>
+            <div id="failChart"></div>
+            <button
+              class="link"
+              data-page="9"
+              data-t="Figure 6 · p. 9 ↗|原文图 6 · 第 9 页 ↗"
+            ></button>
+          </details>
+        </div>
+      </section>
+      <section id="cases" class="band">
+        <div class="wrap">
+          <div
+            class="eyebrow"
+            data-t="Three case studies · Appendix E|三个案例 · 附录 E"
+          ></div>
+          <h2
+            data-t="What changes when the cell mix changes?|细胞组成变化能解释多少差异？"
+          ></h2>
+          <p
+            class="intro"
+            data-t="A tissue can look different because it contains different proportions of cells, or because similar cells behave differently. Explore how three studies separated these possibilities.|组织间的差异可能来自不同细胞的比例变化，也可能来自同类细胞自身的变化。看看三个研究如何区分这两种可能。"
+          ></p>
+          <div class="tabs" id="caseTabs"></div>
+          <div id="caseContent" class="split panel"></div>
+        </div>
+      </section>
+      <section id="library" class="band">
+        <div class="wrap">
+          <div
+            class="eyebrow"
+            data-t="Experiment gallery · 20 topic seeds|实验库 · 20 个研究主题"
+          ></div>
+          <h2 data-t="Browse the generated papers|浏览 AI 生成的论文"></h2>
+          <p
+            class="intro"
+            data-t="One selected Gemini manuscript per topic, with the original selection notes. This curated set is separate from the 300-paper benchmark. Conference headers are template text, not evidence of submission or acceptance.|每个主题精选一篇 Gemini 生成的论文，附原始英文筛选记录。这 20 篇与 300 篇基准评测分开展示。会议页眉来自模板，不代表已投稿或录用。"
+          ></p>
+          <div class="archive panel">
+            <div>
+              <input type="search" id="search" aria-label="Search papers" />
+              <div id="list"></div>
+            </div>
+            <div id="entry"></div>
+          </div>
+        </div>
+      </section>
+      <section id="citation" class="band">
+        <div class="wrap split">
+          <div>
+            <div
+              class="eyebrow"
+              data-t="Preprint · December 18, 2026 · 56 pages|预印本 · 2026 年 12 月 18 日 · 56 页"
+            ></div>
+            <h2>
+              CellScientist: Grounding Autonomous Scientific Discovery in Biological Knowledge and Data
+            </h2>
+            <p>Yuyang Sun¹, Tianjie Ju²*, Xiaotian Wang³, Hao Fei⁴</p>
+            <p class="aff">
+              ¹ University of Science and Technology of China<br />² National
+              University of Singapore<br />³ Institute of Automation, Chinese
+              Academy of Sciences<br />⁴ University of Oxford
+            </p>
+            <div class="actions">
+              <button
+                class="primary"
+                data-page="1"
+                data-t="Read paper|阅读论文"
+              ></button
+              ><a class="secondary" href="research/CellScientist.pdf" download
+                ><i data-i="download"></i>PDF</a
+              >
+            </div>
+            <details>
+              <summary data-t="Cite this preprint|引用预印本"></summary>
+              <pre id="bib"></pre>
+              <button
+                class="link"
+                id="copy"
+                data-t="Copy BibTeX|复制 BibTeX"
+              ></button>
+            </details>
+          </div>
+          <button class="pages" data-page="1" aria-label="Open PDF">
+            <img loading="lazy" src="research/pages/p-02.jpg" alt="" /><img
+              loading="lazy"
+              src="research/pages/p-01.jpg"
+              alt=""
+            />
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap row">
+      <a href="index.html" class="link" data-t="Paper homepage|论文主页"></a>
+      <a href="demo.html" class="link" data-t="Linux demo ↗|Linux 演示 ↗"></a
+      ><a href="#overview" data-t="Back to top ↑|返回顶部 ↑"></a>
+    </footer>
+    <dialog id="viewer" aria-label="CellScientist preprint">
+      <div class="row">
+        <b>CellScientist</b
+        ><select id="chapters" aria-label="Chapter"></select
+        ><button id="close" aria-label="Close">×</button>
+      </div>
+      <div class="sheet"><img id="page" alt="" /></div>
+      <div class="docbar">
+        <button id="zoom" aria-label="Zoom">⊕</button
+        ><button id="before" aria-label="Previous page">
+          <i data-i="left"></i></button
+        ><input id="pg" type="number" min="1" max="56" aria-label="Page" />/
+        56<button id="after" aria-label="Next page">
+          <i data-i="right"></i></button
+        ><a
+          id="save"
+          href="research/CellScientist.pdf"
+          download
+          aria-label="Download"
+          ><i data-i="download"></i
+        ></a>
+      </div>
+    </dialog>
+  </body>
+</html>
