@@ -5,8 +5,11 @@ const walkthrough = (() => {
     [13, "Ask the guide|向助手提问", "Studio Q&A"],
     [26, "Try an example|选择案例", "/example"],
     [39, "Preview the map|预览科研地图", "/map preview"],
-    [68, "Find the draft|查看论文初稿", "/results latest"],
+    [72, "Web Studio|Web Studio 网页版", "/web"],
+    [109, "Open the draft|打开论文初稿", "Papers · PDF"],
   ];
+  const webStart = chapters.find(([, , command]) => command === "/web")[0];
+  const fromGuide = location.hash === "#web-studio";
   const film = $("#film"),
     box = $("#movie"),
     scrub = $("#scrub"),
@@ -14,11 +17,13 @@ const walkthrough = (() => {
   let current = -1,
     readout = "",
     rate = 1,
-    pending = null,
+    pending = fromGuide ? webStart : null,
     startPlay = false,
     userCC = true,
     loading = false,
     url;
+  // A chapter link selects a poster and time without downloading the film.
+  if (fromGuide) film.poster = "assets/walkthrough-v3.web.png";
   const time = (s) =>
     Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
   function label(id, msg) {
@@ -169,7 +174,7 @@ const walkthrough = (() => {
     label("#rate", "Playback speed|播放速度");
     label(
       "#film",
-      "CellScientist Linux walkthrough|CellScientist Linux 操作演示",
+      "CellScientist CLI and Web Studio walkthrough|CellScientist 命令行与网页版操作演示",
     );
     full();
     state();
@@ -209,7 +214,7 @@ const walkthrough = (() => {
     if (e.target === scrub) return;
     if (["ArrowRight", "ArrowLeft"].includes(e.key)) {
       e.preventDefault();
-      seek(film.currentTime + (e.key === "ArrowRight" ? 5 : -5));
+      seek((pending ?? film.currentTime) + (e.key === "ArrowRight" ? 5 : -5));
     }
   });
   scrub.oninput = () => seek(+scrub.value);

@@ -1,0 +1,115 @@
+1
+00:00:00,000 --> 00:00:05,000
+Cell Scientist takes you from a research question to a paper draft.
+
+2
+00:00:05,000 --> 00:00:08,500
+Open /model and choose your provider.
+
+3
+00:00:08,500 --> 00:00:13,000
+Enter your model ID, then add your API key at the hidden prompt.
+
+4
+00:00:13,000 --> 00:00:17,000
+Once connected, you can ask for help in plain language.
+
+5
+00:00:17,000 --> 00:00:21,000
+“How can I try a study without my own data?”
+
+6
+00:00:21,000 --> 00:00:26,000
+The guide explains your options. You decide what to run.
+
+7
+00:00:26,000 --> 00:00:29,500
+Open /example to explore a public dataset.
+
+8
+00:00:29,500 --> 00:00:34,500
+How does Gad1 detection differ between two mouse brain regions?
+
+9
+00:00:34,500 --> 00:00:39,000
+RUN starts a paid study. Here, we press Enter to cancel.
+
+10
+00:00:39,000 --> 00:00:43,000
+For a free walkthrough, type /map preview.
+
+11
+00:00:43,000 --> 00:00:47,000
+The pink icon shows the current stage.
+
+12
+00:00:47,000 --> 00:00:51,500
+Lab notes show sample ideas and hypotheses as you go.
+
+13
+00:00:51,500 --> 00:00:56,000
+In a real run, Studio writes code and tests the ideas.
+
+14
+00:00:56,000 --> 00:01:00,000
+Some studies need retries, or stop before writing.
+
+15
+00:01:00,000 --> 00:01:05,000
+During writing, the typing effect replays excerpts from saved drafts.
+
+16
+00:01:05,000 --> 00:01:08,000
+Press q to leave the map. Your study keeps running.
+
+17
+00:01:08,000 --> 00:01:12,000
+Use /results latest to find the output folder.
+
+18
+00:01:12,000 --> 00:01:16,500
+Prefer a browser? Type /web on your Linux server.
+
+19
+00:01:16,500 --> 00:01:22,000
+Run the SSH command locally, then open the one-time link.
+
+20
+00:01:22,000 --> 00:01:26,500
+Web Studio shares your files and model settings with the terminal.
+
+21
+00:01:26,500 --> 00:01:30,500
+Load the mouse brain example, or attach your own data.
+
+22
+00:01:30,500 --> 00:01:35,000
+Select Start research to check the data, model and idea count.
+
+23
+00:01:35,000 --> 00:01:40,000
+Confirm & run starts the job on your server. API fees may apply.
+
+24
+00:01:40,000 --> 00:01:44,000
+The server keeps working even if you close the browser.
+
+25
+00:01:44,000 --> 00:01:49,000
+Reopen a study in My research to inspect figures and logs.
+
+26
+00:01:49,000 --> 00:01:54,000
+In Papers, open the draft and download the PDF.
+
+27
+00:01:54,000 --> 00:01:58,000
+Here’s the English draft from an earlier run of this study.
+
+28
+00:01:58,000 --> 00:02:02,000
+Check the figures against the underlying data.
+
+29
+00:02:02,000 --> 00:02:07,500
+Cell Scientist produced a six-page paper, ready for human review.

@@ -351,12 +351,12 @@ body:has(.movie.enlarged) {
 }
 #chapters {
   display: grid;
-  grid-template-rows: repeat(5, 1fr);
+  grid-template-rows: repeat(6, 1fr);
   flex: 1;
   gap: 4px;
 }
 #chapters button {
-  padding: 6px 13px;
+  padding: 4px 12px;
   display: flex;
   gap: 15px;
   align-items: center;
@@ -475,7 +475,7 @@ body:has(.movie.enlarged) {
   }
   #chapters button {
     gap: 11px;
-    padding: 5px 10px;
+    padding: 3px 10px;
   }
   .chapterText code {
     font-size: 12px;
@@ -492,7 +492,7 @@ body:has(.movie.enlarged) {
     padding: 14px;
   }
   #chapters {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     grid-template-rows: auto;
     gap: 4px;
   }
@@ -626,7 +626,7 @@ body:has(.movie.enlarged) {
   }
   #chapters {
     grid-template-columns: 1fr;
-    grid-template-rows: repeat(5, auto);
+    grid-template-rows: repeat(6, auto);
   }
   #chapters button {
     display: flex;

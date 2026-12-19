@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0c0a1c" />
-    <title>CellScientist · Linux walkthrough</title>
+    <title>CellScientist · Linux CLI &amp; Web Studio</title>
     <link rel="icon" href="assets/cell.svg" />
     <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="demo.css" />
-    <link rel="preload" as="image" href="assets/walkthrough-v2.png" />
+    <link rel="preload" as="image" href="assets/walkthrough-v3.png" />
     <script defer src="sprites.js"></script>
     <script defer src="common.js"></script>
-    <script defer src="assets/walkthrough-v2.js"></script>
+    <script defer src="assets/walkthrough-v3.js"></script>
     <script defer src="walkthrough.js"></script>
     <script defer src="app.js"></script>
   </head>
@@ -51,10 +51,10 @@
             <div class="intro">
               <div class="introTitle">
                 <h1 data-t="Software walkthrough|软件操作演示"></h1>
-                <span class="platform"><i data-i="console"></i>Linux CLI</span>
+                <span class="platform"><i data-i="console"></i>CLI + Web Studio</span>
               </div>
               <p
-                data-t="Connect a model, preview a mouse brain study for free, and open a draft from an earlier run.|配置模型，免费预览小鼠脑研究流程，再打开此前一次真实运行生成的论文初稿。"
+                data-t="Try the CLI, then see how Web Studio runs a study on your server. The submission is simulated.|先体验命令行，再看如何通过 Web Studio 在服务器上发起研究。片中提交过程为模拟演示。"
               ></p>
             </div>
             <a class="guideLink" href="software.html">
@@ -68,8 +68,8 @@
                   id="film"
                   playsinline
                   preload="none"
-                  poster="assets/walkthrough-v2.png"
-                  aria-label="CellScientist CLI"
+                  poster="assets/walkthrough-v3.png"
+                  aria-label="CellScientist CLI and Web Studio"
                 ></video>
                 <button id="screenPlay" type="button">
                   <span><i data-i="play"></i></span>
@@ -85,11 +85,11 @@
                 ><input
                   type="range"
                   min="0"
-                  max="85.5"
+                  max="127.5"
                   step="0.1"
                   id="scrub"
                   value="0"
-                /><time id="end">1:25</time>
+                /><time id="end">2:07</time>
                 <button id="cc" aria-pressed="true">CC</button>
                 <button id="rate">1×</button>
                 <button id="expand"><i data-i="screen"></i></button>
@@ -97,7 +97,7 @@
               <div hidden id="videoError">
                 <a
                   class="link"
-                  href="assets/walkthrough-v2.mp4"
+                  href="assets/walkthrough-v3.mp4"
                   data-t="Open MP4 directly ↗|直接打开视频 ↗"
                 ></a>
               </div>
@@ -107,7 +107,7 @@
                 <h2>
                   <i data-i="list"></i><span data-t="Chapters|视频章节"></span>
                 </h2>
-                <small id="duration">01:25</small>
+                <small id="duration">02:07</small>
               </div>
               <div id="chapters"></div>
             </aside>
