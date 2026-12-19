@@ -37,6 +37,42 @@ nav {
     radial-gradient(ellipse 63% 90% at 27% 62%, #241846, transparent), #0d0c1c;
   padding: clamp(28px, 3vw, 47px) 0 clamp(34px, 3.2vw, 50px);
 }
+.introRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.guideLink {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(115deg, #352051, #281e43);
+  border: 1px solid #8562b7;
+  border-radius: 9px;
+  padding: 13px 16px;
+  font-size: 15px;
+  color: #efdeff;
+  font-weight: 700;
+}
+.guideLink:hover {
+  background: #40295e;
+  border-color: var(--pink);
+}
+.guideLink svg {
+  width: 17px;
+  height: 17px;
+  color: var(--lav);
+}
+@media (max-width: 690px) {
+  .introRow > * {
+    width: 100%;
+  }
+  .guideLink {
+    padding: 11px;
+    font-size: 14px;
+  }
+}
 .introTitle {
   display: flex;
   align-items: center;

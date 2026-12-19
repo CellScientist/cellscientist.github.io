@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0c0a1c" />
+    <title>CellScientist · Web Studio &amp; Linux CLI guide</title>
+    <meta name="description" content="Connect CellScientist Web Studio over SSH, try the offline CLI demo, and follow a study from a question to a draft." />
+    <link rel="icon" href="assets/cell.svg" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="software.css" />
+    <script defer src="common.js"></script>
+    <script defer src="software.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="project.html"><img src="assets/cell.svg" alt="" />CellScientist</a>
+        <nav id="sections">
+          <a href="#tour" data-t="Overview|软件概览"></a>
+          <a href="#web">Web Studio</a>
+          <a href="#cli">Linux CLI</a>
+          <a href="#help" data-t="FAQ|常见问题"></a>
+        </nav>
+        <div class="tools">
+          <a class="back" href="demo.html"><i data-i="back"></i>Demo</a>
+          <button id="lang" aria-controls="langs" aria-expanded="false">
+            <i data-i="globe"></i><b>EN</b><i data-i="down"></i>
+          </button>
+          <div id="langs" hidden>
+            <button lang="en">English</button><button lang="zh">简体中文</button>
+          </div>
+          <button id="menu" aria-label="Menu" aria-controls="sections" aria-expanded="false"><i data-i="menu"></i></button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="tour">
+        <div id="stars" aria-hidden="true"></div>
+        <div class="wrap preview">
+          <div class="pitch">
+            <div class="eyebrow"><span data-t="Software guide|软件使用指南"></span> &nbsp; / &nbsp; Standard 0.4.0 R1</div>
+            <h1>Web Studio<br />&amp; Linux CLI</h1>
+            <p data-t="Start a study in the terminal and follow it in your browser. Both share the same research history, files and model settings.|在终端发起研究，在浏览器中追踪进度。两个界面共用同一个工作区、研究记录和模型配置。"></p>
+            <div class="actions">
+              <a class="primary" href="#web"><span data-t="Web setup|连接网页版"></span><i data-i="arrowDown"></i></a>
+              <a class="secondary" href="#cli"><i data-i="console"></i><span data-t="CLI quick start|CLI 入门"></span></a>
+            </div>
+            <a class="hint" href="#install" data-t="First time here? Install on Linux →|首次使用？查看 Linux 安装步骤 →"></a>
+          </div>
+          <figure>
+            <div class="gallery">
+              <div class="views">
+                <button data-view="overview" aria-pressed="true" data-t="Workspace|工作区"></button>
+                <button data-view="review" aria-pressed="false" data-t="Review|运行确认"></button>
+                <button data-view="map" aria-pressed="false" data-t="Research map|科研地图"></button>
+                <button id="enlarge"><i data-i="screen"></i></button>
+              </div>
+              <button id="screen" aria-haspopup="dialog"><img id="shot" alt="" width="1440" height="940" /></button>
+            </div>
+            <figcaption aria-live="polite"></figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="web" class="band">
+        <div class="wrap">
+          <div class="eyebrow" data-t="01 / Browser|01 / 浏览器"></div>
+          <h2 data-t="Connect to Web Studio|连接 Web Studio"></h2>
+          <p data-t="Standard includes Web Studio. The service runs on your Linux machine and listens only on its loopback address.|标准版已内置 Web Studio。服务运行在你的 Linux 主机上，只监听本机回环地址。"></p>
+          <div class="columns">
+            <div class="sequence">
+              <div>
+                <h3 data-t="Start on Linux|在 Linux 上启动"></h3>
+                <p data-t="From the installation directory, run the command below. If the interactive console is already open, enter /web instead.|在安装目录中执行下方命令。如果已进入交互式控制台，直接输入 /web 即可。"></p>
+                <div class="snippet"><code>./cell-scientist web</code></div>
+              </div>
+              <div>
+                <h3 data-t="Forward the port from your computer|在自己的电脑上转发端口"></h3>
+                <p data-t="For a remote server, run the printed SSH command in a local terminal and keep it open. Replace user@server and use the port shown. Skip this step on the Linux desktop or if VS Code already forwards the port.|连接远程服务器时，在本地终端运行软件给出的 SSH 命令，并保持窗口打开。把 user@server 换成你的 SSH 登录目标，端口以实际输出为准。在 Linux 本机浏览或已用 VS Code 转发端口时可跳过。"></p>
+                <div class="snippet"><code>ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:7860:127.0.0.1:7860 user@server</code></div>
+              </div>
+              <div>
+                <h3 data-t="Open the private link|打开私人登录链接"></h3>
+                <p data-t="Paste the entire link from the console, including everything after #, into your browser within 10 minutes. It works once. Keep the link private and never expose the port publicly.|在 10 分钟内把控制台给出的完整链接粘贴到浏览器地址栏，保留 # 及其后面的全部内容。链接仅可使用一次，请勿分享，也不要将端口开放到公网。"></p>
+              </div>
+            </div>
+            <aside>
+              <h3 data-t="Your first study|第一次使用网页版"></h3>
+              <div class="free">
+                <b data-t="Free preview|免费预览"></b>
+                <p data-t="Open Examples → Research map tour to watch a simulated study. It uses no model credits and starts no job.|打开「示例 → 科研地图导览」观看模拟流程，无需调用模型，也不会提交任务。"></p>
+              </div>
+              <h4 data-t="Choose a question|选择研究问题"></h4>
+              <p data-t="Select Mouse brain atlas in Examples to load a question, or write your own in New study. Use Attach data to select a CSV, TSV or H5AD file up to 512 MB.|在「示例」选择「小鼠脑图谱」载入问题，或在「新建研究」中输入自己的问题。点「添加数据」选择 CSV、TSV 或 H5AD 文件，每个文件最多 512 MB。"></p>
+              <h4 data-t="Review before running|核对后再运行"></h4>
+              <p data-t="Configure a model with /model in the console. In the browser, select Start research and review the data, model and number of ideas. Confirm &amp; run executes generated code with your account permissions and can incur API fees. Only use trusted data you can share with the provider.|先在控制台用 /model 配置模型。回到网页，点「开始研究」核对数据、模型和候选想法数。「确认并运行」会以你的账户权限执行生成的代码，可能产生 API 费用。请仅使用可信且允许与模型提供商共享的数据。"></p>
+              <h4 data-t="Follow the run|跟踪进度"></h4>
+              <p data-t="Open My research to inspect the map, figures and logs. When a PDF is ready, open Papers to review and download the draft.|在「我的研究」查看科研地图、图表和日志。PDF 生成后，可到「论文库」预览和下载初稿。"></p>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section id="cli" class="band">
+        <div class="wrap">
+          <div class="eyebrow" data-t="02 / Terminal|02 / 终端"></div>
+          <h2 data-t="Try the Linux CLI|使用 Linux 命令行"></h2>
+          <p data-t="Start with six simulated points. This local k-medoids demo needs no API key.|用 6 个模拟数据点试跑一次本地 k-medoids 聚类，无需 API 密钥。"></p>
+          <details id="install">
+            <summary data-t="Install Standard on Linux|在 Linux 上安装标准版"></summary>
+            <p data-t="Use a private writable directory on Linux x86_64 with glibc 2.31 or later, internet access and at least 30 GiB free, plus space for data. Python 3.11 is preferred. Web Studio needs no separate Node.js installation.|在 Linux x86_64 的个人可写目录中安装。需要 glibc 2.31 或以上、网络连接和至少 30 GiB 可用空间，另需预留数据空间。建议使用 Python 3.11，网页版无需另装 Node.js。"></p>
+            <p data-t="In the folder containing your trusted Standard installer and checksum, run each line separately. Stop if any check fails. Read the license and type I AGREE only if you accept it.|在存放可信的标准版安装包和校验文件的目录中逐行执行。若有检查失败，请先停止。阅读许可条款，只有接受条款时才输入 I AGREE。"></p>
+            <div class="snippet"><code>sha256sum -c cell-scientist-standard.run.sha256</code></div>
+            <div class="snippet"><code>bash cell-scientist-standard.run --verify</code></div>
+            <div class="snippet"><code>bash cell-scientist-standard.run --check</code></div>
+            <div class="snippet"><code>bash cell-scientist-standard.run</code></div>
+            <p data-t="Enter the default installation directory before continuing. Adjust the path for a custom installation.|进入默认安装目录后继续。如果自定义了安装位置，请替换路径。"></p>
+            <div class="snippet"><code>cd cell-scientist-app</code></div>
+          </details>
+          <div class="quick">
+            <div>
+              <h3 data-t="1. Open the console|1. 打开控制台"></h3>
+              <div class="snippet"><code>./cell-scientist</code></div>
+              <p data-t="Run this in the installation directory. Press Enter on first launch to set a workspace. Skip model setup for the demo.|在安装目录执行。第一次启动时按回车设置工作区，试跑时可跳过模型配置。"></p>
+            </div>
+            <div>
+              <h3 data-t="2. Run the demo|2. 运行本地示例"></h3>
+              <div class="snippet"><code>/demo</code></div>
+              <p data-t="Enter this at the CellScientist prompt and choose Run. For a simulated study, try /map preview.|在 CellScientist 控制台输入，选择运行。还可以用 /map preview 预览模拟科研流程。"></p>
+            </div>
+            <div>
+              <h3 data-t="3. Find the output|3. 查看输出"></h3>
+              <div class="snippet"><code>/results latest</code></div>
+              <p data-t="After the demo finishes, open the reported folder to find points.csv, report.json and run.log.|示例结束后，前往返回的目录查看 points.csv、report.json 和 run.log。"></p>
+            </div>
+          </div>
+          <details class="study">
+            <summary data-t="How do I start a real study from the console?|如何从控制台发起一次真实研究？"></summary>
+            <p data-t="Run /check and set up your model with /model. Use /example for the guided mouse brain study. For your own question, read /docs topic, then enter /new and select Evolve. Give the absolute path to your topic file on the server and choose how many ideas to explore.|先运行 /check，再用 /model 配置模型。要使用小鼠脑示例，输入 /example。要研究自己的问题，先阅读 /docs topic 准备文件，再输入 /new，选择 Evolve，填写服务器上主题文件的绝对路径和候选想法数。"></p>
+            <p data-t="Review the inputs, model and execution location. At the confirmation prompt, press Enter to cancel or type RUN to submit. This can incur API fees and execute generated code with your permissions. Only use trusted inputs you can share with the model provider.|核对输入、模型和执行位置。在确认页直接按回车取消，输入大写 RUN 提交。运行可能产生 API 费用，并会以你的权限执行生成的代码。请仅使用可信且允许与模型提供商共享的输入。"></p>
+            <p data-t="Press q to leave the map without interrupting the job. Find its ID with /jobs and revisit it with /map RUN_ID. Check /logs RUN_ID if the study stops before producing a paper.|按 q 可退出地图并保留后台任务。用 /jobs 获取任务编号，通过 /map RUN_ID 再次进入地图。如研究在生成论文前停止，可用 /logs RUN_ID 查看日志。"></p>
+            <a class="hint" href="demo.html" data-t="Watch the Linux walkthrough →|观看 Linux 操作演示 →"></a>
+          </details>
+          <div class="row lookup">
+            <h3 data-t="Command reference|命令速查"></h3>
+            <input type="search" id="search" autocomplete="off" spellcheck="false" />
+          </div>
+          <p data-t="Type slash commands in the interactive console. Run commands beginning with ./ in a Linux shell inside the installation directory. Replace RUN_ID with the full job ID.|斜杠命令在交互式控制台输入。以 ./ 开头的命令在安装目录下的 Linux 终端执行。将 RUN_ID 换成完整的任务编号。"></p>
+          <div id="groups"></div>
+          <div id="commands"></div>
+          <p id="empty" hidden data-t="No matches. Try /web or jobs.|没有匹配的命令。试试 /web 或 jobs。"></p>
+        </div>
+      </section>
+      <section id="help" class="band">
+        <div class="wrap">
+          <div class="eyebrow" data-t="03 / Help|03 / 帮助"></div>
+          <h2 data-t="Frequently asked questions|常见问题"></h2>
+          <details>
+            <summary data-t="My link expired or the browser cannot connect. What should I check?|链接失效或网页打不开，怎么排查？"></summary>
+            <p data-t="Check /web status and keep the SSH tunnel open. If local port 7860 is busy, change the first 7860 in the tunnel and the browser port to the same free port. Keep the remote port unchanged. Enter /web for a fresh link.|用 /web status 查看服务状态，保持 SSH 隧道开启。本地 7860 被占用时，将隧道中的第一个 7860 和浏览器地址里的端口改为同一个空闲端口，保留远端端口。输入 /web 获取新链接。"></p>
+          </details>
+          <details>
+            <summary data-t="Does closing Web Studio stop a study?|关闭网页会终止研究吗？"></summary>
+            <p data-t="Submitted jobs continue. Save browser drafts before using /web stop, which signs browsers out. To cancel a job, check its ID with /jobs and run ./cell-scientist cancel RUN_ID in the Linux shell. Files may be incomplete and previous charges still apply.|已提交的任务会继续运行。/web stop 会让浏览器退出登录，请先保存草稿。要取消任务，先用 /jobs 核对编号，再在 Linux 终端运行 ./cell-scientist cancel RUN_ID。取消后文件可能不完整，已产生的费用仍需支付。"></p>
+          </details>
+          <details>
+            <summary data-t="Where can I ask for help or change languages?|在哪里提问或切换语言？"></summary>
+            <p data-t="Switch languages in the top right of Web Studio. Click the cell in the bottom right to ask AI Guide about the manual. It uses your configured model, may incur API fees and cannot submit jobs. Refreshing clears the chat. In the console, use /lang and /docs web for offline help.|网页版右上角可切换语言。点击右下角的小细胞，向 AI 助手询问软件用法。助手使用已配置的模型，可能产生 API 费用，无法提交任务。刷新页面会清空对话。在控制台用 /lang 切换语言，用 /docs web 查看离线帮助。"></p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap row">
+      <a href="project.html" data-t="Project home|项目主页"></a>
+      <a href="demo.html" data-t="Watch demo|观看演示"></a>
+      <a href="#tour" data-t="Back to top ↑|返回顶部 ↑"></a>
+    </footer>
+    <dialog id="viewer" aria-labelledby="viewTitle">
+      <div class="row"><b id="viewTitle"></b><button id="close">×</button></div>
+      <div class="imagePane" tabindex="0"><img alt="" /></div>
+    </dialog>
+    <div id="notice" role="status"></div>
+  </body>
+</html>

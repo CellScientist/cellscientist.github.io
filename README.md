@@ -1,6 +1,6 @@
 # CellScientist
 
-**[Academic homepage](https://cellscientist.github.io/)** · [Code](https://github.com/CellScientist/CellScientist) · **[Interactive project](https://cellscientist.github.io/project.html)** · **[Watch the Linux demo](https://cellscientist.github.io/demo.html)** · [Preprint](research/CellScientist.pdf)
+**[Academic homepage](https://cellscientist.github.io/)** · [Code](https://github.com/CellScientist/CellScientist) · **[Interactive project](https://cellscientist.github.io/project.html)** · **[Watch the Linux demo](https://cellscientist.github.io/demo.html)** · [CLI & Web Studio guide](https://cellscientist.github.io/software.html) · [Preprint](research/CellScientist.pdf)
 
 Explore how CellScientist develops research questions, tests ideas and drafts a paper. Compare the study results, inspect 20 example manuscripts or follow a mouse brain study through nine stages.
 

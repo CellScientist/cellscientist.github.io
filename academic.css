@@ -113,7 +113,7 @@ dialog::backdrop{background:rgb(23 16 46 / 78%)}
   section+section{margin-top:44px}
   h2{margin-bottom:18px;gap:13px}
   #abstract{font-size:16px;line-height:1.65;padding-top:14px}
-  #abstract p{text-align:left;text-wrap:balance}
+  #abstract p{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:8 3 3}
   #abstract p:last-child strong{white-space:normal}
   figcaption{font-size:15px;display:block;margin:12px 0 0}
   .expand{margin:3px 0 -6px -9px}
