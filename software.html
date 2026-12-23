@@ -47,6 +47,7 @@
               <a class="secondary" href="#cli"><i data-i="console"></i><span data-t="CLI quick start|CLI 入门"></span></a>
             </div>
             <a class="hint" href="#install" data-t="First time here? Install on Linux →|首次使用？查看 Linux 安装步骤 →"></a>
+            <div style="margin-top:12px"><a class="hint" href="https://huggingface.co/spaces/CellScientist/CellScientist" target="_blank" rel="noopener"><span aria-hidden="true">🤗 </span><span data-t="Download on Hugging Face ↗|在 Hugging Face 下载 ↗"></span></a></div>
           </div>
           <figure>
             <div class="gallery">
@@ -109,8 +110,9 @@
           <details id="install">
             <summary data-t="Install Standard on Linux|在 Linux 上安装标准版"></summary>
             <p data-t="Use a private writable directory on Linux x86_64 with glibc 2.31 or later, internet access and at least 30 GiB free, plus space for data. Python 3.11 is preferred. Web Studio needs no separate Node.js installation.|在 Linux x86_64 的个人可写目录中安装。需要 glibc 2.31 或以上、网络连接和至少 30 GiB 可用空间，另需预留数据空间。建议使用 Python 3.11，网页版无需另装 Node.js。"></p>
-            <p data-t="In the folder containing your trusted Standard installer and checksum, run each line separately. Stop if any check fails. Read the license and type I AGREE only if you accept it.|在存放可信的标准版安装包和校验文件的目录中逐行执行。若有检查失败，请先停止。阅读许可条款，只有接受条款时才输入 I AGREE。"></p>
-            <div class="snippet"><code>sha256sum -c cell-scientist-standard.run.sha256</code></div>
+            <a class="hint" href="https://huggingface.co/spaces/CellScientist/CellScientist" target="_blank" rel="noopener" data-t="Download Lite or Standard on Hugging Face ↗|在 Hugging Face 下载 Lite 或 Standard ↗"></a>
+            <p data-t="In the folder containing the Standard installer, run each command after the previous one succeeds. Read the license and type I AGREE only if you accept it.|在标准版安装包所在目录中逐行执行，每一步成功后再继续。阅读许可条款，只有接受条款时才输入 I AGREE。"></p>
+            <div class="snippet"><code>echo 'ad13fb3ee0d9442207a1aff5d75efdb5dd58c37ee0815c9304ad41d188476860  cell-scientist-standard.run' | sha256sum -c -</code></div>
             <div class="snippet"><code>bash cell-scientist-standard.run --verify</code></div>
             <div class="snippet"><code>bash cell-scientist-standard.run --check</code></div>
             <div class="snippet"><code>bash cell-scientist-standard.run</code></div>

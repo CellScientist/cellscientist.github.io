@@ -29,6 +29,8 @@ nav{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin:clamp(32p
 nav a{display:inline-flex;gap:.58em;justify-content:center;align-items:center;min-height:52px;padding:0 27px;
   border-radius:99px;text-decoration:none;font-size:17px;letter-spacing:-.02em;font-weight:700;background:#272338;color:white;
   box-shadow:0 4px 8px #2c175010,0 1px 2px #2c175014;transition:transform .18s,box-shadow .18s}
+nav a.download{background:#352852}
+nav a.download svg{width:1em;height:1em}
 nav a.project{background:#7447cf;box-shadow:0 4px 12px #7141d326}
 nav a:hover{transform:translateY(-2px);box-shadow:0 7px 14px #2c175024}
 nav a:active{transform:none}
@@ -36,6 +38,10 @@ nav a:active{transform:none}
 .date{margin-top:clamp(28px,4.1svh,42px);color:#716780;display:flex;align-items:center;justify-content:center;gap:.7em;font-size:14px;letter-spacing:.04em}
 .date::before,.date::after{content:"";width:50px;height:1px;background:#dcd4ef;margin:0 5px}
 .date span{color:#9767d5}
+@media(min-width:741px) and (max-width:955px){
+  nav{gap:10px}
+  nav a{padding:0 15px;font-size:16px}
+}
 @media(max-width:900px){
   .hero::before{opacity:.6}
   .affiliations div{gap:0 1em}
@@ -57,6 +63,7 @@ nav a:active{transform:none}
 @media(max-width:600px){
   nav{display:grid;grid-template-columns:repeat(2,1fr);max-width:362px}
   nav a{padding:0 5px}
+  nav a.download{grid-column:1/-1}
 }
 @media(max-width:370px){
   nav a{font-size:13px}
